@@ -1,7 +1,7 @@
 # Entertainment-iOS
 
 iOS port of the Android **Entertainment** app (`~/AndroidStudioProjects/NEW`), built to consume the in-house
-**PaymentSDK** (`~/XcodeProjects/PaymentSDK-iOS`). The **Home** tab (with detail + Reviews + AI Take) and **POS** are ported; the other tabs are
+**PaymentSDK** (`github.com/MounikVelagapudi/PaymentSDK-IOS`, version **2.0.0**). The **Home** tab (with detail + Reviews + AI Take) and **POS** are ported; the other tabs are
 placeholders.
 
 ## 1. Running it
@@ -30,14 +30,21 @@ Entertainment-iOS/
 ├── Packages/Home/                 ← Home tab ≈ :feature:tabs:tmdb:{trending,popular,toprated,presentation} + :core
 │   └── Sources/Home/{Core, Trending, Popular, TopRated, Presentation, DI}
 └── Packages/POS/                  ← POS feature, a local Swift Package ≈ :feature:tabs:pos
-    ├── Package.swift              ← depends on ../../../PaymentSDK-iOS (local)
+    ├── Package.swift              ← depends on PaymentSDK-IOS from GitHub, from: "2.0.0"
     ├── Sources/POS/{Domain, Data, Presentation, DI, Util}
     └── Tests/POSTests/
 ```
 
-**How the SDK is imported:** as a **local package** (a folder path), both by the app (to call `PaymentSDK.initialize`) and by
-the POS package (to open checkout). Android instead pulls the published `paymentsdk:1.4.0` artifact from `mavenLocal`.
-Switching to a versioned Git dependency later is a one-line change in `Package.swift` and the project.
+**How the SDK is imported:** from **GitHub by version**, both by the app (to call `PaymentSDK.initialize`) and by the
+POS package (to open checkout): `https://github.com/MounikVelagapudi/PaymentSDK-IOS`, **Up to Next Major** from
+**2.0.0** (any 2.x.x, never a breaking 3.0.0). ≈ Android's `implementation("com.paymentsdk:paymentsdk:...")`.
+
+- The exact version is pinned in `Entertainment.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`
+  (committed, ≈ a Gradle lock file). Update it with **File → Packages → Update to Latest Package Versions**.
+- The package is referenced by its **identity**, the last part of the URL: `PaymentSDK-IOS`.
+- **Developing the SDK and the app together?** Temporarily point both at the folder instead
+  (`.package(path: "../../../PaymentSDK-iOS")` in `Packages/POS/Package.swift`, and the project's package), then
+  switch back before committing.
 
 ## 2b. Home tab (Trending / Popular / Top Rated)
 

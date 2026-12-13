@@ -12,14 +12,15 @@
   },
   "packages": [
     {
-      "kind": "local",
-      "path": "../PaymentSDK-iOS",
-    },
-    {
+      "kind": "remote",
+      "repository": "https://github.com/MounikVelagapudi/PaymentSDK-IOS",
+      "version": {
+        "up-to-next-major-version": "2.0.0",
+      },
+    }, {
       "kind": "local",
       "path": "Packages/POS",
-    },
-    {
+    }, {
       "kind": "local",
       "path": "Packages/Home",
     },
@@ -47,18 +48,16 @@
       ],
       "package-product-members": [
         {
-          "package": "PaymentSDK-iOS",
-          "product-name": "PaymentSDK",
+          "package": "Home",
+          "product-name": "Home",
           "build-phase": { "build-phase": "frameworks" },
-        },
-        {
+        }, {
           "package": "POS",
           "product-name": "POS",
           "build-phase": { "build-phase": "frameworks" },
-        },
-        {
-          "package": "Home",
-          "product-name": "Home",
+        }, {
+          "package": "PaymentSDK-IOS",
+          "product-name": "PaymentSDK",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],

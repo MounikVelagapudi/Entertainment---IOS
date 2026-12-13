@@ -11,15 +11,17 @@ let package = Package(
         .library(name: "POS", targets: ["POS"]),
     ],
     dependencies: [
-        // The in-house PaymentSDK, as a LOCAL package ≈ `implementation(libs.paymentsdk)`.
-        // Android pulls a versioned artifact from mavenLocal; here it's the folder on disk (see README).
-        // `package:` below is the package's IDENTITY: the folder name here (`PaymentSDK-iOS`), or the repo name for a
-        // URL. Not the `name:` inside its Package.swift.
-        .package(path: "../../../PaymentSDK-iOS"),
+        // The in-house PaymentSDK, from its GitHub repo by VERSION ≈ `implementation("com.paymentsdk:paymentsdk:2.0.0")`.
+        // `from: "2.0.0"` = any 2.x.x (fixes and features, never a breaking 3.0.0) ≈ Gradle's `2.+`, but the exact
+        // version is pinned in Package.resolved (≈ a Gradle lock file), so builds don't change by themselves.
+        // Developing the SDK and the app together? Temporarily use `.package(path: "../../../PaymentSDK-iOS")`.
+        .package(url: "https://github.com/MounikVelagapudi/PaymentSDK-IOS", from: "2.0.0"),
     ],
     targets: [
-        .target(name: "POS", dependencies: [.product(name: "PaymentSDK", package: "PaymentSDK-iOS")]),
-        .testTarget(name: "POSTests", dependencies: ["POS", .product(name: "PaymentSDK", package: "PaymentSDK-iOS")]),
+        // `package:` is the package's IDENTITY: the last part of the URL (`PaymentSDK-IOS`), not the `name:` inside
+        // its Package.swift.
+        .target(name: "POS", dependencies: [.product(name: "PaymentSDK", package: "PaymentSDK-IOS")]),
+        .testTarget(name: "POSTests", dependencies: ["POS", .product(name: "PaymentSDK", package: "PaymentSDK-IOS")]),
     ],
     swiftLanguageModes: [.v6]
 )

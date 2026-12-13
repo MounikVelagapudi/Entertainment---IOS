@@ -5,3 +5,6 @@ DerivedData/
 xcuserdata/
 *.xcuserstate
 Entertainment/Secrets.swift
+
+# A library package's own lock file; the app's Package.resolved (in the .xcodeproj) is the one that counts
+Packages/*/Package.resolved
