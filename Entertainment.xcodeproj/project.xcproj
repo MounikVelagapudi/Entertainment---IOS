@@ -13,7 +13,7 @@
   "packages": [
     {
       "kind": "local",
-      "path": "../PaymentSDK-iOS/PaymentSDK",
+      "path": "../PaymentSDK-iOS",
     },
     {
       "kind": "local",
@@ -47,7 +47,7 @@
       ],
       "package-product-members": [
         {
-          "package": "PaymentSDK",
+          "package": "PaymentSDK-iOS",
           "product-name": "PaymentSDK",
           "build-phase": { "build-phase": "frameworks" },
         },

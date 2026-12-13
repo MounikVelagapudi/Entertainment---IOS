@@ -13,11 +13,13 @@ let package = Package(
     dependencies: [
         // The in-house PaymentSDK, as a LOCAL package ≈ `implementation(libs.paymentsdk)`.
         // Android pulls a versioned artifact from mavenLocal; here it's the folder on disk (see README).
-        .package(path: "../../../PaymentSDK-iOS/PaymentSDK"),
+        // `package:` below is the package's IDENTITY: the folder name here (`PaymentSDK-iOS`), or the repo name for a
+        // URL. Not the `name:` inside its Package.swift.
+        .package(path: "../../../PaymentSDK-iOS"),
     ],
     targets: [
-        .target(name: "POS", dependencies: [.product(name: "PaymentSDK", package: "PaymentSDK")]),
-        .testTarget(name: "POSTests", dependencies: ["POS", .product(name: "PaymentSDK", package: "PaymentSDK")]),
+        .target(name: "POS", dependencies: [.product(name: "PaymentSDK", package: "PaymentSDK-iOS")]),
+        .testTarget(name: "POSTests", dependencies: ["POS", .product(name: "PaymentSDK", package: "PaymentSDK-iOS")]),
     ],
     swiftLanguageModes: [.v6]
 )

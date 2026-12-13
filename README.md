@@ -1,7 +1,7 @@
 # Entertainment-iOS
 
 iOS port of the Android **Entertainment** app (`~/AndroidStudioProjects/NEW`), built to consume the in-house
-**PaymentSDK** (`~/XcodeProjects/PaymentSDK-iOS/PaymentSDK`). The **Home** tab (with detail + Reviews + AI Take) and **POS** are ported; the other tabs are
+**PaymentSDK** (`~/XcodeProjects/PaymentSDK-iOS`). The **Home** tab (with detail + Reviews + AI Take) and **POS** are ported; the other tabs are
 placeholders.
 
 ## 1. Running it
@@ -30,7 +30,7 @@ Entertainment-iOS/
 ├── Packages/Home/                 ← Home tab ≈ :feature:tabs:tmdb:{trending,popular,toprated,presentation} + :core
 │   └── Sources/Home/{Core, Trending, Popular, TopRated, Presentation, DI}
 └── Packages/POS/                  ← POS feature, a local Swift Package ≈ :feature:tabs:pos
-    ├── Package.swift              ← depends on ../../../PaymentSDK-iOS/PaymentSDK (local)
+    ├── Package.swift              ← depends on ../../../PaymentSDK-iOS (local)
     ├── Sources/POS/{Domain, Data, Presentation, DI, Util}
     └── Tests/POSTests/
 ```
