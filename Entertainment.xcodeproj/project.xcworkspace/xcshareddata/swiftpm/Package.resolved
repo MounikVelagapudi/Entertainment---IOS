@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/MounikVelagapudi/PaymentSDK-IOS",
       "state" : {
-        "revision" : "0cc4f6c5af7b4c3fd447cb05e395bc84853476e6",
-        "version" : "2.0.0"
+        "revision" : "3b23a413535ed029b9124f9822dfbd400197eba5",
+        "version" : "2.1.0"
       }
     }
   ],
